@@ -1,0 +1,25 @@
+FROM golang:1.25-alpine
+
+USER root
+
+WORKDIR /app
+
+# Instalar Air para hot reload
+RUN go install github.com/air-verse/air@latest
+
+# Copiar go.mod e go.sum
+COPY go.mod go.sum* ./
+
+# Download de dependências
+RUN go mod download
+
+# Copiar o código fonte
+COPY . .
+
+RUN chmod 777 -R /app   
+
+# Expor a porta
+EXPOSE 8080
+
+# Comando padrão
+CMD ["air", "-c", ".air.toml"]

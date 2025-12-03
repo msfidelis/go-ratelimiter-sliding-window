@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.dev
+    environment:
+      PORT: 8080
+    volumes:
+      - ./app:/app
+    networks:
+      - example
+    command: air -c .air.toml
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7.2.4
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - example
+
+networks:
+  example:
+    driver: bridge
